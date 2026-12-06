@@ -60,9 +60,17 @@ public class InstantTransitionPoint : PreviewableBehaviour
         StartCoroutine(Deactivate());
     }
 
-    private void OnTriggerEnter2D(Collider2D other) => Teleport();
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.layer != (int)PhysLayers.HERO_BOX) return;
+        Teleport();
+    }
 
-    private void OnTriggerStay2D(Collider2D other) => Teleport();
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.gameObject.layer != (int)PhysLayers.HERO_BOX) return;
+        Teleport();
+    }
 
     private IEnumerator Deactivate()
     {

@@ -135,7 +135,13 @@ public static class VanillaObjects
         AddEnemy("Leaping Husk", "leaping_husk", ("Crossroads_21", "non_infected_event/Zombie Leaper"));
         AddEnemy("Husk Hornhead", "husk_hornhead", ("Crossroads_16", "_Enemies/Zombie Hornhead"));
         AddEnemy("Husk Warrior", "husk_warrior", ("Crossroads_15", "_Enemies/Zombie Shield"));
-        AddEnemy("Husk Guard", "husk_guard", ("Crossroads_21", "non_infected_event/Zombie Guard"));
+        AddEnemy("Husk Guard", "husk_guard", ("Crossroads_21", "non_infected_event/Zombie Guard"))
+            .WithFlipAction((o, f) =>
+            {
+                if (f) return;
+                o.transform.SetScaleX(-o.transform.GetScaleX());
+                o.LocateMyFSM("Zombie Guard").FsmVariables.FindFsmBool("Start Facing Left").Value = true;
+            });
         AddEnemy("Maggot", "maggot", ("Crossroads_10_boss_defeated", "Prayer Room/Prayer Slug"));
         AddEnemy("Baldur", "baldur", ("Crossroads_ShamanTemple", "_Enemies/Roller"));
 

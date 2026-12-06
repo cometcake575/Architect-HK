@@ -70,5 +70,7 @@ public static class OperatorBlocks
         Category.Data.RegisterBlock<PlayerDataBoolBlock>("PlayerData (Bool)", ConfigGroup.PdBool);
         Category.Data.RegisterBlock<PlayerDataIntBlock>("PlayerData (Int)", ConfigGroup.PdInt);
         Category.Data.RegisterBlock<PlayerDataFloatBlock>("PlayerData (Float)", ConfigGroup.PdFloat);
+        
+        Category.Data.RegisterBlock<DebugBlock>("Debug", ConfigGroup.Debug, DebugBlock.Init);
     }
 }

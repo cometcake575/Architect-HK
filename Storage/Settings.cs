@@ -33,6 +33,7 @@ public static class Settings
     public static Keybind StartScripted;
     public static Keybind SaveHotbar;
     public static Keybind LoadHotbar;
+    public static Keybind ToggleDebug;
     
     public static Keybind FixLoad;
     
@@ -244,6 +245,13 @@ public static class Settings
             "LoadHotbar",
             Key.LeftAlt,
             "Loads a saved hotbar when held with a number."
+        ));
+        
+        ToggleDebug = new Keybind(Bind(
+            "Keybinds",
+            "ToggleDebug",
+            Key.F6,
+            "Toggles whether Debug Block info shows on the screen."
         ));
         
         FixLoad = new Keybind(Bind(

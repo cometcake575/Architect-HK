@@ -379,6 +379,7 @@ public static class UtilityObjects
     {
         var customDoor = new GameObject("Instant Transition Point");
         customDoor.transform.SetPositionZ(0.006f);
+        customDoor.layer = (int)PhysLayers.ENEMY_ATTACK;
 
         Object.DontDestroyOnLoad(customDoor);
         customDoor.SetActive(false);

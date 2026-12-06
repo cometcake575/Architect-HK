@@ -119,6 +119,15 @@ public static class ConfigGroup
         )
     ];
     
+    public static readonly List<ConfigType> Debug = 
+    [
+        ConfigurationManager.RegisterConfigType(
+            new IdConfigType<DebugBlock>("Name", "debug_name", 
+                    (b, f) => b.DebugName = f.GetValue())
+                .WithDefaultValue("Sample Text")
+        )
+    ];
+    
     public static readonly List<ConfigType> ConstantNum = GroupUtils.Merge(Constants,
     [
         ConfigurationManager.RegisterConfigType(

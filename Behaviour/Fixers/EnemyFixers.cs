@@ -2596,9 +2596,4 @@ public static class EnemyFixers
             wallR.Value = right - 1.24f;
         }
     }
-
-    public static void RotateGulka(GameObject obj, float rot)
-    {
-        
-    }
 }

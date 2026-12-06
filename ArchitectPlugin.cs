@@ -233,6 +233,7 @@ public class ArchitectPlugin : Mod,
             CursorManager.Update();
             SharerManager.Update();
             AbilityObjects.Update();
+            if (Settings.ToggleDebug.WasPressed) DebugBlock.Toggle();
 
             if (Settings.FixLoad.IsPressed && GameManager.instance.gameState == GameState.ENTERING_LEVEL)
             {
