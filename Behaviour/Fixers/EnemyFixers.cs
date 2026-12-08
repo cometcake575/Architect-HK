@@ -376,15 +376,6 @@ public static class EnemyFixers
 
     public static void FlipHopper(GameObject obj, bool flip)
     {
-        if (!flip)
-        {
-            obj.transform.SetScaleX(-obj.transform.GetScaleX());
-            obj.LocateMyFSM("Hopper").FsmVariables.FindFsmBool("Moving Right").Value = true;
-        }
-    }
-
-    public static void FlipGreatHopper(GameObject obj, bool flip)
-    {
         if (flip)
         {
             obj.transform.SetScaleX(-obj.transform.GetScaleX());
@@ -1852,7 +1843,9 @@ public static class EnemyFixers
     {
         BlockMusicOn(obj);
 
-
+        var fsm = obj.LocateMyFSM("Hornet Nosk");
+        fsm.GetState("Dormant").AddEvent("START");
+        fsm.GetState("Set Pos").DisableActions(0, 2);
     }
 
     private class Nosk : Wakeable

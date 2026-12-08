@@ -393,7 +393,8 @@ public static class VanillaObjects
         AddSolid("Fungal Wastes Platform 3", "wastes_plat_3", ("Fungus2_18", "_Scenery/mush_plat_float_04"));
         AddSolid("Fungal Wastes Platform 4", "wastes_plat_4", ("Fungus2_04", "mush_plat_float_05"));
         
-        AddEnemy("Fungified Husk", "fungified_husk_a", ("Fungus2_18", "Zombie Fungus A"));
+        AddEnemy("Fungified Husk A", "fungified_husk_a", ("Fungus2_18", "Zombie Fungus A"));
+        AddEnemy("Fungified Husk B", "fungified_husk_b", ("Fungus2_03", "Zombie Fungus B"));
         
         AddEnemy("Shrumal Ogre", "shrumal_ogre", ("Fungus2_05", "Battle Scene v2/Completed/Mushroom Brawler"),
             preloadAction: MiscFixers.AddComponent<EnemyFixers.ShrumalOgre>)
@@ -872,7 +873,7 @@ public static class VanillaObjects
         AddEnemy("Hopper", "hopper", ("Deepnest_East_06", "Hopper"))
             .WithFlipAction(EnemyFixers.FlipHopper);
         AddEnemy("Great Hopper", "great_hopper", ("Deepnest_East_06", "Giant Hopper (1)"))
-            .WithFlipAction(EnemyFixers.FlipGreatHopper);
+            .WithFlipAction(EnemyFixers.FlipHopper);
         
         AddSolid("Love Platform", "love_plat_1", ("Ruins2_11_b", "jar_col_plat"));
     }
