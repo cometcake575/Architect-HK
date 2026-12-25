@@ -80,11 +80,16 @@ public static class AbilityObjects
         SetupVisuals();
     }
     
+    private static GameManager _gm;
+
     public static void Update()
     {
-        if (!GameManager.instance) return;
-        _canvasObj.SetActive(!GameManager.instance.isPaused && GameManager.instance.IsGameplayScene()
-                                                                  && !EditManager.IsEditing);
+        if (!_gm)
+        {
+            _gm = GameManager._instance;
+            if (!_gm) return;
+        }
+        _canvasObj.SetActive(!_gm.isPaused && HeroController.instance && !EditManager.IsEditing);
     }
 
     #region Make Crystals

@@ -33,7 +33,7 @@ public static class EditorUI
 
     public static Text ResetRocketTime;
 
-    private static readonly List<(Image, UIUtils.Label, UIUtils.Label)> GridIcons = [];
+    private static readonly List<(Image, UIUtils.Label, UIUtils.Label, Button)> GridIcons = [];
     private static readonly List<Image> HotbarIcons = [];
 
     private static readonly List<GameObject> DisableWhenPlaying = [];
@@ -260,11 +260,12 @@ public static class EditorUI
 
                 var (fav, favLabel) = UIUtils.MakeTextButton("Favourite " + index, NOTHING, _mapUI,
                     new Vector3(-45 - j * 40, 25 + i * 40), anchor, anchor, false);
+                favLabel.textComponent.raycastTarget = true;
 
                 btn.onClick.AddListener(() => SetItem(index));
                 fav.onClick.AddListener(() => ToggleFavourite(index, favLabel));
 
-                GridIcons.Add((img, label, favLabel));
+                GridIcons.Add((img, label, favLabel, btn));
             }
         }
 
@@ -1012,13 +1013,15 @@ public static class EditorUI
             if (_categoryContents.Count <= index)
             {
                 icon.Item1.sprite = ArchitectPlugin.BlankSprite;
-                icon.Item2.textComponent.text = "Unset";
+                icon.Item2.textComponent.text = string.Empty;
                 icon.Item2.textComponent.fontSize = 14;
                 icon.Item3.textComponent.text = NOTHING;
+                icon.Item4.interactable = false;
             }
             else
             {
                 var rot = 0f;
+                icon.Item4.interactable = true;
                 
                 PlaceableObject placeable;
                 switch (_categoryContents[index])

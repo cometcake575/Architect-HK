@@ -159,8 +159,8 @@ public static class EditManager
     
     private static bool HasValidLastPos
     {
-        get => _validLastPosScene == GameManager.instance.sceneName;
-        set => _validLastPosScene = value ? GameManager.instance.sceneName : "";
+        get => _validLastPosScene == _gm.sceneName;
+        set => _validLastPosScene = value ? _gm.sceneName : "";
     }
 
     public static ObjectPlacement HoveredObject;
@@ -168,7 +168,7 @@ public static class EditManager
 
     public static bool ShouldShowCursor()
     {
-        return GameManager.instance.isPaused ||
+        return _gm.isPaused ||
             (IsEditing && CurrentObject is not PlaceableObject) || ConfigOpen;
     }
 
@@ -185,14 +185,14 @@ public static class EditManager
                     return;
                 }
 
-                Cursor.visible = (GameManager.instance && GameManager.instance.isPaused) || ShouldShowCursor();
+                Cursor.visible = (_gm && _gm.isPaused) || ShouldShowCursor();
             });
         
         typeof(QuitToMenu).Hook("Start", (Func<QuitToMenu, IEnumerator> orig, QuitToMenu self) =>
             {
                 if (IsEditing)
                 {
-                    StorageManager.SaveScene(GameManager.instance.sceneName, PlacementManager.GetLevelData());
+                    StorageManager.SaveScene(_gm.sceneName, PlacementManager.GetLevelData());
                     StorageManager.SaveScene(StorageManager.GLOBAL, PlacementManager.GetGlobalData());
                     StorageManager.SaveWorkshopData();
                 }
@@ -274,16 +274,22 @@ public static class EditManager
         CursorManager.NeedsRefresh = true;
     }
     
+    private static GameManager _gm;
+    private static HeroController _hc;
+    
     public static void Update()
     {
         // Update UI
-        var paused = GameManager.instance.isPaused;
-        var actions = InputHandler.Instance.inputActions;
+        if (!_gm) _gm = GameManager.instance;
+        if (!_hc) _hc = HeroController.instance;
         
-        if (!EditingConfig && !paused && (!HeroController.instance.controlReqlinquished || IgnoreControlRelinquished) &&
-            !LoadPos && !HeroController.instance.cState.dead &&
-            HeroController.instance.transitionState == HeroTransitionState.WAITING_TO_TRANSITION
-            && !HeroController.instance.transform.parent)
+        var paused = _gm.isPaused;
+        var actions = InputHandler.Instance.inputActions;
+
+        if (!EditingConfig && !paused && (!_hc.controlReqlinquished || IgnoreControlRelinquished) &&
+            !LoadPos && !_hc.cState.dead &&
+            _hc.transitionState == HeroTransitionState.WAITING_TO_TRANSITION
+            && !_hc.transform.parent)
         {
             if (Settings.ToggleEditor.WasPressed && ToggleChecks.All(f => f())) ToggleEditor(!IsEditing);
             else if (ReloadRequired) ReloadScene();
@@ -310,7 +316,7 @@ public static class EditManager
         
         PlayerData.instance.isInvincible = true;
         
-        HeroController.instance.ResetHardLandingTimer();
+        _hc.ResetHardLandingTimer();
 
         if (EditingConfig) return;
 
@@ -570,12 +576,12 @@ public static class EditManager
         if (IsEditing == target) return;
         if (!PreloadManager.HasPreloaded) return;
         if (PrefabManager.InPrefabScene) return;
-        if (GameManager.instance.sceneName.EndsWith("_Title")) return;
+        if (_gm.sceneName.EndsWith("_Title")) return;
         if (Time.time - _lastEditToggle < 1) return;
 
         IgnoreControlRelinquished = false;
         
-        NoclipPos = HeroController.instance.transform.position;
+        NoclipPos = _hc.transform.position;
         
         if (IsEditing && _dragging) StopIfDragging(true);
         if (IsEditing && Input.GetMouseButton(0)) CurrentObject.Release();
@@ -598,7 +604,7 @@ public static class EditManager
         
         ReloadScene();
         
-        StorageManager.SaveScene(GameManager.instance.sceneName, PlacementManager.GetLevelData());
+        StorageManager.SaveScene(_gm.sceneName, PlacementManager.GetLevelData());
         StorageManager.SaveScene(StorageManager.GLOBAL, PlacementManager.GetGlobalData());
         StorageManager.SaveWorkshopData();
     }
@@ -610,7 +616,7 @@ public static class EditManager
         if (LoadPos)
         {
             self.entryGateName = null;
-            HeroController.instance.transform.position = _posToLoad;
+            _hc.transform.position = _posToLoad;
             LoadPos = false;
             NoclipPos = _posToLoad;
             GameCameras.instance.cameraController.SetMode(CameraController.CameraMode.FOLLOWING);
@@ -640,14 +646,14 @@ public static class EditManager
         IgnoreControlRelinquished = false;
         
         LoadPos = true;
-        _posToLoad = HeroController.instance.transform.position;
+        _posToLoad = _hc.transform.position;
         
-        GameManager.instance.ChangeToScene(GameManager.instance.sceneName, "", 0);
+        _gm.ChangeToScene(_gm.sceneName, "", 0);
     }
     #endregion
     
     private static PlayMakerFSM SurfaceWaterFsm => 
-        field ? field : field = HeroController.instance.gameObject.LocateMyFSM("Surface Water");
+        field ? field : field = _hc.gameObject.LocateMyFSM("Surface Water");
     
     private static void DoNoclip(HeroActions actions, bool paused)
     {
@@ -666,9 +672,9 @@ public static class EditManager
         
         if (SurfaceWaterFsm.ActiveStateName == "Idle") SurfaceWaterFsm.SetState("Regain Control");
         
-        if (HeroController.instance.transitionState == HeroTransitionState.WAITING_TO_TRANSITION)
-            HeroController.instance.transform.position = NoclipPos;
-        else NoclipPos = HeroController.instance.transform.position;
+        if (_hc.transitionState == HeroTransitionState.WAITING_TO_TRANSITION)
+            _hc.transform.position = NoclipPos;
+        else NoclipPos = _hc.transform.position;
     }
 
     public static void RegisterLastPos(Vector2 pos)

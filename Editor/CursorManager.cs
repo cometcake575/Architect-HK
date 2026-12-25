@@ -20,8 +20,8 @@ public static class CursorManager
     public static void Update()
     {
         if (!EditManager.IsEditing ||
-            !HeroController.instance || 
-            GameManager.instance.isPaused || 
+            !HeroController._instance || 
+            GameManager._instance.isPaused || 
             EditManager.CurrentObject is not PlaceableObject placeable)
         {
             if (_cursorObject) _cursorObject.SetActive(false);

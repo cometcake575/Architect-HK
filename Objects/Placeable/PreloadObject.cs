@@ -15,7 +15,7 @@ public class PreloadObject : PlaceableObject, IPreload
     public void MarkLoaded() { }
 
     public bool ShouldLoad;
-    public bool ShouldAlwaysLoad => ShouldLoad;
+    public bool ShouldAlwaysLoad => ShouldLoad || Application.isMobilePlatform;
 
     private readonly Action<GameObject> _preloadAction;
     private readonly Func<GameObject, GameObject> _extraction;

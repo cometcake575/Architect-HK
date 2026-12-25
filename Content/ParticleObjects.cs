@@ -41,6 +41,14 @@ public static class ParticleObjects
             .WithInputGroup(InputGroup.Particles)
             .WithReceiverGroup(ReceiverGroup.Particles));
         
+        Categories.Effects.Add(new PreloadObject("Infected Smoke Effect", "infected_smoke_effect",
+            ("Crossroads_01", "Infected Parent/infected_crossroads_particles"),
+            preloadAction: MiscFixers.AddComponent<ParticleObject>,
+            sprite: ResourceUtils.LoadSpriteResource("infected_smoke_particles"))
+            .WithConfigGroup(Particle)
+            .WithInputGroup(InputGroup.Particles)
+            .WithReceiverGroup(ReceiverGroup.Particles));
+        
         Categories.Effects.Add(new PreloadObject("Damaging Falling Crystals", "falling_crystals_dmg",
             ("Mines_31", "Pt Crystal Dropping (13)"),
             preloadAction: MiscFixers.AddComponent<ParticleObject>,

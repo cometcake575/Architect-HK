@@ -35,13 +35,17 @@ public class SetLightingBlock : ScriptBlock
 
         HookUtils.OnHeroUpdate += _ =>
         {
-            if (IsLocked) GameCameras.instance.colorCorrectionCurves.saturation = SaturationLock;
+            if (IsLocked)
+            {
+                if (!_gc) _gc = GameCameras.instance;
+                _gc.colorCorrectionCurves.saturation = SaturationLock;
+            }
         };
     }
+
+    private static GameCameras _gc;
     
     protected override IEnumerable<string> Inputs => ["Set"];
-
-    
     
     protected override string Name => "Set Lighting";
 

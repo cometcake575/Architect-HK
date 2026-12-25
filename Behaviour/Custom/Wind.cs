@@ -125,12 +125,12 @@ public class Wind : MonoBehaviour
         Physics2D.IgnoreLayerCollision(6, LayerMask.NameToLayer("Enemy Detector"));
         Physics2D.IgnoreLayerCollision(6, LayerMask.NameToLayer("Hero Detector"));
         Physics2D.IgnoreLayerCollision(6, LayerMask.NameToLayer("Interactive Object"));
-        HookUtils.OnHeroUpdate += _ =>
+        HookUtils.OnHeroUpdate += self =>
         {
-            if (HeroController.instance.cState.jumping
-                || HeroController.instance.cState.doubleJumping
-                || HeroController.instance.cState.wallJumping) ActuallyJumping = true;
-            else if (HeroController.instance.rb2d.velocity.y <= 0) ActuallyJumping = false;
+            if (self.cState.jumping
+                || self.cState.doubleJumping
+                || self.cState.wallJumping) ActuallyJumping = true;
+            else if (self.rb2d.velocity.y <= 0) ActuallyJumping = false;
         };
 
         typeof(HeroController).Hook("BackOnGround",

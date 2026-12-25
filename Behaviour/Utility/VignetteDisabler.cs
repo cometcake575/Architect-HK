@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Architect.Prefabs;
 using UnityEngine;
 
@@ -6,17 +5,17 @@ namespace Architect.Behaviour.Utility;
 
 public class VignetteDisabler : MonoBehaviour
 {
-    public static readonly List<VignetteDisabler> Disablers = [];
+    public static int Disablers;
 
     private static bool _vignetteOff;
     
     public static void Init()
     {
-        HookUtils.OnHeroUpdate += _ =>
+        HookUtils.OnHeroUpdate += self =>
         {
-            if ((PrefabManager.InPrefabScene || Disablers.Count > 0) != _vignetteOff)
+            if ((PrefabManager.InPrefabScene || Disablers > 0) != _vignetteOff)
             {
-                HeroController.instance.vignette.gameObject.SetActive(_vignetteOff);
+                self.vignette.gameObject.SetActive(_vignetteOff);
                 _vignetteOff = !_vignetteOff;
             }
         };
@@ -24,11 +23,11 @@ public class VignetteDisabler : MonoBehaviour
 
     private void OnEnable()
     {
-        Disablers.Add(this);
+        Disablers++;
     }
 
     private void OnDisable()
     {
-        Disablers.Remove(this);
+        Disablers--;
     }
 }

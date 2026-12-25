@@ -34,7 +34,7 @@ public class Binoculars : MonoBehaviour
             BinocularsActive = false;
             _active = false;
             HeroController.instance.damageMode = DamageMode.FULL_DAMAGE;
-            if (VignetteDisabler.Disablers.IsNullOrEmpty())
+            if (VignetteDisabler.Disablers <= 0)
             {
                 HeroController.instance.vignette.gameObject.SetActive(true);
             }

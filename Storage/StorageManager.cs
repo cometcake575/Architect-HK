@@ -297,7 +297,9 @@ public static class StorageManager
         if (File.Exists(path))
         {
             var deserialized = DeserializePlacements(File.ReadAllText(path));
-            if (deserialized != null) return deserialized.Select(obj => new SavedObject(obj)).ToList();
+            if (deserialized != null) return deserialized
+                .Where(obj => obj?.GetPlacementType() != null)
+                .Select(obj => new SavedObject(obj)).ToList();
         }
 
         return [];
